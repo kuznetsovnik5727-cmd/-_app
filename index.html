@@ -84,7 +84,7 @@
 <body>
 <nav class="sidebar">
   <div class="brand-t">🦅 КРЫЛЬЯ ОРЛА</div>
-  <div class="brand-s">ФК «Орёл» · v7.0 MEDIA</div>
+  <div class="brand-s">ФК «Орёл» · v7.1 FIX</div>
   <div id="navDesk"></div>
   <div style="margin-top:auto;padding-top:10px;">
     <button class="nav-btn" onclick="window.open('https://t.me/WingsOrelFCO','_blank')" style="background:var(--green);color:#fff;">Telegram ↗</button>
@@ -242,7 +242,7 @@ const NAV = [["home","🏠 Главная"],["posts","📣 Посты"],["matche
 // ── безопасное хранилище: блокировка localStorage в Яндекс-браузере не уронит приложение ──
 const store = {
   getItem(k) { try { return localStorage.getItem(k); } catch(e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch(e) {} },
+  setItem(k, v) { try { localStorage.setItem(k, v); } catch(e) {} },
   removeItem(k) { try { localStorage.removeItem(k); } catch(e) {} }
 };
 function banner(t) {

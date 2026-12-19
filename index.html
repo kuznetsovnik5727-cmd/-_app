@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#064A24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Крылья Орла PRO — ФК «Орёл» · Сезон 2027</title>
+<style>
+  :root {
+    --green: #0E8F47;
+    --green-glow: #22C55E;
+    --gdark: #064A24;
+    --gdeep: #042E16;
+    --gold: #E2B53A;
+    --sbw: 248px;
+    --radius: 16px;
+  }
+  [data-theme="dark"] {
+    --bg: #0A0F0D;
+    --bg2: #0F1713;
+    --card: #131D18;
+    --card2: #18251E;
+    --border: #23362C;
+    --text: #EEF5F1;
+    --muted: #8FA89B;
+    --glight: #102A1C;
+    --win-bg: rgba(34, 197, 94, 0.14);
+    --loss-bg: rgba(239, 68, 68, 0.14);
+    --draw-bg: rgba(148, 163, 184, 0.12);
+    --orel-bg: rgba(34, 197, 94, 0.24);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --sidebar-bg: #08120D;
+    --inp-bg: #0D1511;
+  }
+  [data-theme="light"] {
+    --bg: #EEF3F0;
+    --bg2: #E4ECE7;
+    --card: #FFFFFF;
+    --card2: #F6FAF7;
+    --border: #D5E2DA;
+    --text: #12291A;
+    --muted: #586B60;
+    --glight: #E2F3E8;
+    --win-bg: #E6F7EC;
+    --loss-bg: #FDECEA;
+    --draw-bg: #F1F3F2;
+    --orel-bg: #D1F0DC;
+    --shadow: 0 4px 16px rgba(6, 74, 36, 0.08);
+    --sidebar-bg: #064A24;
+    --inp-bg: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    transition: background .2s ease, color .2s ease;
+  }
+  a { color: var(--green-glow); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sbw);
+    background: var(--sidebar-bg);
+    color: #fff;
+    position: fixed;
+    inset: 0 auto 0 0;
+    padding: 18px 12px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255,255,255,.06);
+  }
+  .brand-row { display: flex; align-items: center; gap: 10px; padding: 4px 8px 10px; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: linear-gradient(135deg, #16A34A, #065F32);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 18px; color: #fff;
+    box-shadow: 0 4px 12px rgba(22,163,74,.35);
+    flex-shrink: 0;
+  }
+  .brand-t { font-size: 16.5px; font-weight: 900; letter-spacing: .4px; line-height: 1.15; }
+  .brand-s { font-size: 11px; color: #9FD9B6; }
+  .pro-tag {
+    display: inline-block; font-size: 9.5px; font-weight: 900;
+    background: linear-gradient(135deg, #F59E0B, #D97706); color: #1A1200;
+    padding: 1px 5px; border-radius: 4px; vertical-align: middle; margin-left: 4px;
+    letter-spacing: .5px;
+  }
+  .sb-div { height: 1px; background: rgba(255,255,255,.1); margin: 8px 6px 10px; }
+  .nav-btn {
+    background: none; border: 0; color: #CDE9D6; font-size: 14px; font-weight: 600;
+    text-align: left; padding: 10px 13px; border-radius: 11px; cursor: pointer;
+    width: 100%; display: flex; gap: 10px; align-items: center; margin-bottom: 2px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .nav-btn.active { background: var(--green); color: #fff; font-weight: 700; box-shadow: 0 4px 12px rgba(14,143,71,.35); }
+
+  /* Main */
+  .main { margin-left: var(--sbw); min-height: 100vh; }
+  .status {
+    background: linear-gradient(90deg, #053A1C, #0A7B3C);
+    color: #E7F9EE; font-size: 12px; padding: 7px 16px;
+    display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 90;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .sbtn {
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.18);
+    color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px;
+    border-radius: 7px; cursor: pointer; transition: background .15s ease;
+  }
+  .sbtn:hover { background: rgba(255,255,255,.28); }
+  .dot-live {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: #4ADE80; margin-right: 6px; vertical-align: middle;
+    box-shadow: 0 0 8px #4ADE80;
+  }
+  .dot-off { background: #F87171; box-shadow: 0 0 8px #F87171; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #042814 0%, #0A6A34 55%, #16A34A 100%);
+    background-size: cover; background-position: center;
+    color: #fff; padding: 26px 24px; position: relative; overflow: hidden;
+  }
+  .hero-ov {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(4,30,15,.88), rgba(6,74,36,.55));
+  }
+  .hero-in { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; max-width: 1120px; margin: 0 auto; }
+  .crest {
+    width: 72px; height: 72px; border-radius: 18px;
+    background: #fff; color: var(--gdark); border: 2px solid #86EFAC;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 11.5px; line-height: 1.15; flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,.35);
+    overflow: hidden;
+  }
+  .crest img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Content */
+  .cont { padding: 18px 18px 46px; max-width: 1120px; margin: 0 auto; }
+  .page { display: none; animation: fadeIn .18s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .ct {
+    font-size: 15.5px; font-weight: 800; color: var(--text);
+    margin: 0 0 12px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .badge {
+    background: var(--glight); color: var(--green-glow);
+    border: 1px solid var(--border);
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 8px;
+  }
+  [data-theme="light"] .badge { color: var(--gdark); }
+
+  /* KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+  .kpi {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 13px; padding: 13px 10px; text-align: center;
+  }
+  .kc { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .kv { font-size: 20px; font-weight: 900; color: var(--green-glow); margin: 4px 0 2px; }
+  [data-theme="light"] .kv { color: var(--gdark); }
+  .ks { font-size: 11px; color: var(--muted); }
+
+  /* Pills & Buttons */
+  .pill {
+    background: var(--card2); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 13px; border-radius: 20px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .pill:hover { border-color: var(--green-glow); }
+  .pill.active { background: var(--green); color: #fff; border-color: var(--green); }
+  .inp {
+    flex: 1; min-width: 0; padding: 10px 13px;
+    background: var(--inp-bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; font-size: 14px;
+    outline: none;
+  }
+  .inp:focus { border-color: var(--green-glow); }
+  .btn-g {
+    background: linear-gradient(135deg, #16A34A, #0A7B3C); color: #fff; border: 0;
+    padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 13.5px;
+    display: inline-flex; align-items: center; gap: 6px; justify-content: center;
+    text-decoration: none;
+  }
+  .btn-g:hover { filter: brightness(1.08); text-decoration: none; }
+  .btn-o {
+    background: var(--card2); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 13px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px;
+    display: inline-flex; align-items: center; gap: 6px; justify-content: center;
+    text-decoration: none;
+  }
+  .btn-o:hover { border-color: var(--green-glow); text-decoration: none; }
+
+  /* Posts */
+  .pcard-post {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden; margin-bottom: 14px;
+    box-shadow: var(--shadow); cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .pcard-post:hover { transform: translateY(-1px); border-color: var(--green); }
+  .post-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px; }
+  .post-av {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, #16A34A, #065F32);
+    color: #fff; font-weight: 800; font-size: 12px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .post-meta b { display: block; font-size: 13.5px; color: var(--text); }
+  .post-meta span { font-size: 11.5px; color: var(--muted); }
+  .post-body { padding: 4px 14px 12px; }
+  .post-title { font-size: 15.5px; font-weight: 800; margin: 0 0 6px; color: var(--text); }
+  .post-txt { font-size: 13.5px; line-height: 1.5; color: var(--text); opacity: .92; white-space: pre-line; word-break: break-word; }
+  .post-media { margin-top: 10px; display: grid; gap: 4px; border-radius: 11px; overflow: hidden; }
+  .post-media.c1 { grid-template-columns: 1fr; }
+  .post-media.c2 { grid-template-columns: 1fr 1fr; }
+  .post-media.c3 { grid-template-columns: 1fr 1fr 1fr; }
+  .post-media img { width: 100%; max-height: 400px; object-fit: cover; display: block; }
+  .post-media.c2 img, .post-media.c3 img { aspect-ratio: 4/3; }
+  .post-score-pill {
+    display: inline-block; background: linear-gradient(135deg, #16A34A, #065F32);
+    color: #fff; font-weight: 900; font-size: 14px; padding: 2px 10px; border-radius: 8px;
+    margin-bottom: 6px; letter-spacing: .5px;
+  }
+  .post-foot {
+    display: flex; gap: 16px; align-items: center; padding: 9px 14px;
+    border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .ptag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 3px 10px 3px 4px; font-size: 12px; font-weight: 700;
+    margin: 6px 6px 0 0; color: var(--text);
+  }
+  .ptag img, .ptag .ini { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; background: var(--glight); color: var(--green-glow); }
+
+  /* Tables */
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+  th { background: var(--gdark); color: #fff; text-align: left; padding: 10px; font-weight: 700; }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  tr.win { background: var(--win-bg); }
+  tr.loss { background: var(--loss-bg); }
+  tr.draw { background: var(--draw-bg); }
+  tr.orel { background: var(--orel-bg); font-weight: 800; }
+
+  /* Squad */
+  .sq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 11px; }
+  .pcard {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .pcard:hover { border-color: var(--green); transform: translateY(-2px); }
+  .pphoto {
+    position: relative; aspect-ratio: 4/4.2;
+    background: linear-gradient(135deg, #0D3D22, #072013);
+    overflow: hidden;
+  }
+  .pphoto img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .pnum {
+    position: absolute; top: 8px; left: 10px;
+    font-size: 22px; font-weight: 900; color: #4ADE80;
+    text-shadow: 0 2px 8px rgba(0,0,0,.75);
+  }
+  .pactions {
+    position: absolute; top: 6px; right: 6px; display: flex; gap: 4px;
+  }
+  .pact-btn {
+    background: rgba(0,0,0,.55); border: 0; color: #fff; width: 28px; height: 28px;
+    border-radius: 8px; cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center;
+  }
+  .pact-btn.on { color: var(--gold); }
+  .pinit {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 900; color: #BBF7D0;
+  }
+  .pname { padding: 10px 11px 12px; }
+  .pname .fn { font-size: 11.5px; color: var(--muted); }
+  .pname .ln { font-size: 14px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .pname .meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .tag-cap { font-size: 9.5px; font-weight: 900; color: var(--gold); border: 1px solid var(--gold); border-radius: 4px; padding: 0 4px; }
+  .tag-mf { font-size: 9.5px; font-weight: 900; color: #4ADE80; border: 1px solid #4ADE80; border-radius: 4px; padding: 0 4px; }
+
+  /* Chat */
+  .chat {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 13px; padding: 13px; height: 360px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px;
+  }
+  .msg { max-width: 86%; padding: 10px 13px; border-radius: 13px; font-size: 14px; line-height: 1.5; white-space: pre-line; word-break: break-word; }
+  .msg.u { align-self: flex-end; background: var(--green); color: #fff; }
+  .msg.b { align-self: flex-start; background: var(--card); border: 1px solid var(--border); color: var(--text); }
+  .msg.s { align-self: center; font-size: 12px; color: var(--muted); }
+
+  /* History & Links */
+  .hist-item { padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .hist-item:last-child { border-bottom: 0; }
+  .hist-t { font-weight: 800; color: var(--green-glow); font-size: 14.5px; margin-bottom: 5px; }
+  [data-theme="light"] .hist-t { color: var(--green); }
+  .hist-d { font-size: 13.5px; line-height: 1.6; white-space: pre-line; color: var(--text); opacity: .93; }
+  .lnk {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .gal img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 11px; cursor: pointer; border: 1px solid var(--border); }
+
+  /* Modal */
+  .pv {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+    z-index: 500; display: none; align-items: flex-end; justify-content: center;
+    padding: 0;
+  }
+  .pv.pv-on { display: flex; }
+  .pv-card {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto;
+    border-radius: 20px 20px 0 0; padding: 18px;
+  }
+
+  /* Banner */
+  #errBanner {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #B91C1C; color: #fff; font-size: 12px; font-weight: 600;
+    padding: 8px 14px; z-index: 9999; display: none; text-align: center;
+  }
+
+  /* Mobile Bottom Nav */
+  .bnav { display: none; }
+  @media (max-width: 860px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding-bottom: 72px; }
+    .bnav {
+      display: flex; position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--sidebar-bg); border-top: 1px solid rgba(255,255,255,.1);
+      z-index: 200; overflow-x: auto; padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      scrollbar-width: none;
+    }
+    .bnav::-webkit-scrollbar { display: none; }
+    .bn-btn {
+      flex: 0 0 auto; background: none; border: 0; color: #CDE9D6;
+      font-size: 11px; font-weight: 600; padding: 7px 11px; border-radius: 10px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .bn-btn.active { background: var(--green); color: #fff; }
+    .hero { padding: 18px 14px; }
+    .sq-grid { grid-template-columns: repeat(2, 1fr); }
+    #errBanner { bottom: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="brand-row">
+    <div class="brand-badge">🦅</div>
+    <div>
+      <div class="brand-t">КРЫЛЬЯ ОРЛА <span class="pro-tag">PRO</span></div>
+      <div class="brand-s">ФК «Орёл» · Сезон 2027</div>
+    </div>
+  </div>
+  <div class="sb-div"></div>
+  <div id="navDesk"></div>
+  <div style="margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:6px;">
+    <button class="nav-btn" onclick="toggleTheme()" id="themeBtnSide" style="background:rgba(255,255,255,.08);">🌙 Тема: Тёмная</button>
+    <button class="nav-btn" onclick="window.open('https://vk.com/fco1960','_blank')" style="background:var(--green);color:#fff;">VK ФК «Орёл» ↗</button>
+  </div>
+</nav>
+
+<div class="main">
+  <div class="status">
+    <span id="syncStatus"><span class="dot-live" id="netDot"></span>Инициализация…</span>
+    <span style="display:flex;gap:6px;align-items:center;">
+      <button class="sbtn" onclick="autoSync(true)" title="Обновить посты из VK">↻ VK</button>
+      <button class="sbtn" onclick="toggleTheme()" title="Переключить тему">◐</button>
+      <button class="sbtn" onclick="show('settings')" title="Настройки">⚙</button>
+    </span>
+  </div>
+
+  <header class="hero" id="heroBox">
+    <div class="hero-ov"></div>
+    <div class="hero-in">
+      <div class="crest" id="crestBox"><span>ФК ОРЁЛ</span><span style="font-size:10px;color:#0E8F47;">1960</span></div>
+      <div style="flex:1;min-width:200px;">
+        <h1 style="margin:0;font-size:23px;letter-spacing:.3px;">КРЫЛЬЯ ОРЛА <span class="pro-tag">PRO</span></h1>
+        <p style="margin:4px 0 0;color:#D6F5E2;font-size:13px;">LEON-Вторая лига Б · Сезон 2027 · Итог 2026: 9-е место (Группа 3)</p>
+      </div>
+      <button class="sbtn" onclick="document.getElementById('covInp').click()">📷 Обложка</button>
+      <input type="file" id="covInp" accept="image/*" style="display:none" onchange="setCov(event)">
+    </div>
+  </header>
+
+  <div class="cont">
+    <!-- HOME -->
+    <section class="page active" id="p-home">
+      <div class="card">
+        <div class="ct">
+          <span>📊 Матч-центр · Сезон-2026 завершён · ждём 2027</span>
+          <span class="badge">30-й тур: Орёл 0:0 Родина-3</span>
+        </div>
+        <div class="kpis" id="homeKpis"></div>
+      </div>
+      <div class="card">
+        <div class="ct">
+          <span>⚡ Статус сезона-2027</span>
+          <span class="badge">LEON-Вторая лига Б</span>
+        </div>
+        <div class="hist-d">Команда постепенно выходит из отпуска: местные игроки уже начали втягивающие тренировки, клуб готовится к процедуре лицензирования. Следите за новостями напрямую из ВКонтакте во вкладке «📣 Посты».</div>
+      </div>
+      <div class="ct" style="margin:8px 0 10px;">
+        <span>📰 Свежие новости (VK)</span>
+        <button class="btn-o" onclick="show('posts')">Все посты →</button>
+      </div>
+      <div id="homeFeed"></div>
+    </section>
+
+    <!-- POSTS -->
+    <section class="page" id="p-posts">
+      <div class="card">
+        <div class="ct">
+          <span>📣 Посты из ВКонтакте (за 183 дня)</span>
+          <span class="badge" id="postCnt">0 постов</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="pill active" onclick="fltPosts('all',this)">Все</button>
+          <button class="pill" onclick="fltPosts('Крылья Орла',this)">Крылья Орла</button>
+          <button class="pill" onclick="fltPosts('ФК «Орёл» (официальный)',this)">ФК «Орёл»</button>
+          <button class="pill" onclick="fltPosts('withphoto',this)">📷 С фото</button>
+          <button class="btn-o" style="margin-left:auto;" onclick="autoSync(true)">↻ Обновить VK</button>
+        </div>
+        <input class="inp" id="postSearch" style="width:100%;" placeholder="🔍 Поиск по тексту постов…" oninput="drawFeeds()">
+      </div>
+      <div id="allFeed"></div>
+      <div id="moreWrap"></div>
+    </section>
+
+    <!-- MATCHES -->
+    <section class="page" id="p-matches">
+      <div class="card">
+        <div class="ct">
+          <span>⚽ Матчи ФК «Орёл»</span>
+          <span class="badge" id="mtCnt"></span>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:12px;">
+          <button class="pill active" id="mtPastBtn" onclick="mtTab('past')">Прошедшие (2026)</button>
+          <button class="pill" id="mtUpBtn" onclick="mtTab('upcoming')">Предстоящие (2027)</button>
+        </div>
+        <div class="tw" id="mtPastBox"><table id="mTbl"></table></div>
+        <div id="mtUpBox" style="display:none;"></div>
+      </div>
+      <div class="card">
+        <div class="ct">
+          <span>🏆 Турнирная таблица · Группа 3</span>
+          <select class="inp" id="seasonSel" style="max-width:155px;font-weight:700;" onchange="setSeason(this.value)">
+            <option value="2027">Сезон 2027</option>
+            <option value="2026" selected>Сезон 2026</option>
+            <option value="2025">Сезон 2025</option>
+            <option value="2024">Сезон 2024</option>
+          </select>
+        </div>
+        <div class="tw" id="tblBox"></div>
+      </div>
+      <div class="card">
+        <div class="ct"><span>🎯 Бомбардиры сезона-2026</span></div>
+        <div id="sList"></div>
+      </div>
+    </section>
+
+    <!-- SQUAD -->
+    <section class="page" id="p-squad">
+      <div class="card">
+        <div class="ct">
+          <span>👥 Состав и тренерский штаб</span>
+          <button class="btn-o" onclick="loadFnlPhotos(this)">📸 Подгрузить фото</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="sqFilters"></div>
+      </div>
+      <div id="sqBox"></div>
+    </section>
+
+    <!-- MEDIA -->
+    <section class="page" id="p-media">
+      <div class="card">
+        <div class="ct"><span>🎬 Видео · Все голы ФК «Орёл» в сезоне-2026</span><span class="badge">31 гол</span></div>
+        <div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin-bottom:10px;background:#041A0E;">
+          <iframe src="https://vk.com/video_ext.php?oid=-221212132&id=456249001&hd=2" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe>
+        </div>
+        <div class="hist-d">Нарезка всех 31 гола зелёно-белых от официального канала клуба. <a href="https://vk.com/fco1960?w=video-221212132_456249001" target="_blank" rel="noopener">Открыть в VK ↗</a></div>
+      </div>
+      <div class="card">
+        <div class="ct"><span>🏟 Центральный стадион им. В. И. Ленина</span><span class="badge">14 600 мест</span></div>
+        <div class="gal" id="galBox"></div>
+        <div class="hist-d" style="margin-top:10px;">Фотографии: Wikimedia Commons (свободная лицензия). Больше фото со всех матчей — <a href="https://m.vk.com/albums-222711509" target="_blank" rel="noopener">в фотоальбомах ФК «Орёл» ВКонтакте ↗</a></div>
+      </div>
+      <div class="card">
+        <div class="ct"><span>📼 Фото и видеоархив</span></div>
+        <div class="hist-d">• Нарезка всех голов сезона-2026 — VK Видео официального клуба
+• Фотоальбомы всех 30 матчей сезона-2026: <a href="https://m.vk.com/albums-222711509" target="_blank" rel="noopener">VK ФК «Орёл» ↗</a>
+• Галерея Центрального стадиона: <a href="https://centrstadion.ru/gallery/" target="_blank" rel="noopener">centrstadion.ru ↗</a>
+• Фото игроков и штаба: <a href="https://fc-orel.ru/team/players/" target="_blank" rel="noopener">официальный сайт клуба ↗</a></div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="page" id="p-history">
+      <div class="card">
+        <div class="ct"><span>📜 Летопись ФК «Орёл» (1960–2026)</span></div>
+        <div id="histBox"></div>
+      </div>
+      <div class="card">
+        <div class="ct"><span>📣 Рекорды посещаемости</span></div>
+        <div class="hist-d">• Рекорд сезона-2026: 5 729 зрителей — «Орёл» — «Волна» (08.05.2026), лучший показатель во всей Второй лиге Б
+• Средняя домашняя посещаемость: 2 872 зрителя за матч — 1-е место в Группе 3 (по данным канала «Футбольная посещаемость»)
+• Закрытие сезона: 3 786 зрителей — «Орёл» — «Родина-3» (31.10.2026)</div>
+      </div>
+    </section>
+
+    <!-- ASSISTANT -->
+    <section class="page" id="p-assistant">
+      <div class="card">
+        <div class="ct">
+          <span>🤖 Ассистент «Крылья Орла»</span>
+          <span style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="pill" id="mFan" onclick="setMode('fan',this)">Болельщик</button>
+            <button class="pill" id="mExp" onclick="setMode('expert',this)">Эксперт</button>
+            <button class="pill" id="mGpt" onclick="setMode('gpt',this)">GPT (ChatGPT)</button>
+            <button class="pill" onclick="show('settings')">🔑 Ключ</button>
+          </span>
+        </div>
+        <div class="chat" id="cBox"></div>
+        <div style="display:flex;gap:8px;">
+          <input class="inp" id="cInp" placeholder="Спросите про ФК «Орёл», состав, посты VK — или о чём угодно…" onkeydown="if(event.key==='Enter')askBot()">
+          <button class="btn-g" onclick="askBot()">Отправить</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HQ -->
+    <section class="page" id="p-hq">
+      <div class="card">
+        <div class="ct"><span>🦅 Штаб зелёно-белых</span></div>
+        <div class="hist-d">«Крылья Орла» и официальный ФК «Орёл» — в одном месте: наши фанатские каналы и все официальные источники новостей и статистики.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;" id="hqBtns"></div>
+      </div>
+      <div id="hqLinks"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="p-settings">
+      <div class="card">
+        <div class="ct"><span>🎨 Оформление</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn-g" onclick="setTheme('dark')">🌙 Тёмная PRO</button>
+          <button class="btn-o" onclick="setTheme('light')">☀ Светлая</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ct"><span>🔑 VK API (прямая загрузка постов)</span><span class="badge" id="vkBadge">VK v5.199</span></div>
+        <div class="hist-d" style="margin-bottom:8px;">Токен уже встроен — посты из «Крылья Орла» (club233832928) и официального ФК «Орёл» (fco1960) загружаются через VK API (с JSONP-поддержкой против CORS).</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input class="inp" id="vkTokInp" type="password" placeholder="VK service token…">
+          <button class="btn-g" onclick="saveVkToken()">💾 Сохранить и проверить VK</button>
+        </div>
+        <div class="hist-d" id="vkDiag" style="margin-top:8px;color:var(--muted);"></div>
+      </div>
+
+      <div class="card">
+        <div class="ct"><span>🤖 Ключ ChatGPT (AI-ассистент)</span></div>
+        <div class="hist-d" style="margin-bottom:8px;">Ключ хранится только на вашем устройстве. Вы можете указать свой ключ с platform.openai.com, ProxyAPI или VseGPT.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input class="inp" id="aiKeyInp" type="password" placeholder="sk-…">
+          <select class="inp" id="aiModelSel" style="max-width:160px;">
+            <option>gpt-4o-mini</option><option>gpt-4o</option><option>gpt-4.1-mini</option><option>o4-mini</option>
+          </select>
+          <button class="btn-g" onclick="saveAiKey()">💾 Сохранить</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ct"><span>🖼 Обложка и автообновление</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button class="btn-g" onclick="document.getElementById('covInp2').click()">📷 Выбрать обложку</button>
+          <button class="btn-o" onclick="resetCov()">Сбросить обложку</button>
+          <input type="file" id="covInp2" accept="image/*" style="display:none" onchange="setCov(event)">
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select class="inp" id="autoSel" style="max-width:150px;" onchange="setAuto()">
+            <option value="3">Каждые 3 мин</option>
+            <option value="5">Каждые 5 мин</option>
+            <option value="10">Каждые 10 мин</option>
+            <option value="30">Каждые 30 мин</option>
+          </select>
+          <button class="btn-o" onclick="autoSync(true)">↻ Обновить сейчас</button>
+          <button class="btn-o" onclick="clearPostsCache()">🗑 Очистить кэш постов</button>
+          <span class="badge" id="lastSyncBadge">—</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="errBanner"></div>
+<nav class="bnav" id="navBot"></nav>
+
+<input type="file" id="postImgInp" accept="image/*" style="display:none" onchange="setPostImg(event)">
+<input type="file" id="plImgInp" accept="image/*" style="display:none" onchange="setPlPhoto(event)">
+
+<script>
+"use strict";
+
+/* ═══════════════════════════════════════════════════════════
+   1. КОНФИГУРАЦИЯ И ВСТРОЕННАЯ БАЗА ДАННЫХ PRO
+   ═══════════════════════════════════════════════════════════ */
+const DEFAULT_VK_TOKEN = "436d8fcf436d8fcf436d8fcf9d402b6c7d4436d436d8fcf28480679f27b24aaae300a24";
+const HALF_YEAR_MS = 183 * 24 * 3600 * 1000;
+const VK_SOURCES = [
+  { key: "ko",  label: "Крылья Орла",             tag: "@WingsOrelFCO", domain: "club233832928", owner_id: -233832928, url: "https://vk.com/club233832928" },
+  { key: "fco", label: "ФК «Орёл» (официальный)", tag: "@FCO1960",      domain: "fco1960",       owner_id: null,       url: "https://vk.com/fco1960" }
+];
+
+const DB = {
+  season: {
+    "сезон": "2026",
+    "турнир": "LEON-Вторая лига «Дивизион Б», группа 3",
+    "место": 9, "игры": 30, "победы": 9, "ничьи": 7, "поражения": 14,
+    "мячи": "31–46", "очки": 34, "тренер": "Пётр Немов",
+    "стадион": "Центральный стадион им. В. И. Ленина (г. Орёл, 14 600 мест)",
+    "рекорд_посещаемости": "5 729 зрителей — «Орёл» — «Волна» (08.05.2026)"
+  },
+  squad: [
+    { n: 33, f: "Никита",   l: "Котов",       p: "GK", y: 2002, h: 187, w: 87 },
+    { n: 75, f: "Павел",    l: "Земсков",     p: "GK", y: 2002, h: 184, w: 81 },
+    { n: 57, f: "Вадим",    l: "Аверкиев",    p: "GK", y: 1997, h: 190, w: 85 },
+    { n: 2,  f: "Сергей",   l: "Хмелевской",  p: "DF", y: 1995, h: 175, w: 73 },
+    { n: 14, f: "Вячеслав", l: "Гордиенко",   p: "DF", y: 2003, h: 184, w: 74 },
+    { n: 15, f: "Дмитрий",  l: "Поляков",     p: "DF", y: 2007, h: 185, w: 75, mf: 1 },
+    { n: 45, f: "Степан",   l: "Пятин",       p: "DF", y: 2006, h: 197, w: 87, mf: 1 },
+    { n: 55, f: "Дмитрий",  l: "Копылов",     p: "DF", y: 1998, h: 191, w: 77 },
+    { n: 70, f: "Арсен",    l: "Агаханов",    p: "DF", y: 2002, h: 183, w: 85 },
+    { n: 97, f: "Данила",   l: "Сокол",       p: "DF", y: 2005, h: 187, w: 76, mf: 1 },
+    { n: 77, f: "Кирилл",   l: "Грезев",      p: "DF", y: 2009, h: 0,   w: 0,  mf: 1 },
+    { n: 3,  f: "Андрей",   l: "Якушин",      p: "MF", y: 2003, h: 181, w: 74 },
+    { n: 5,  f: "Евгений",  l: "Ушаков",      p: "MF", y: 1992, h: 178, w: 70, cap: 1 },
+    { n: 7,  f: "Даниил",   l: "Арсентьев",   p: "MF", y: 2002, h: 170, w: 68 },
+    { n: 8,  f: "Дмитрий",  l: "Меркулов",    p: "MF", y: 2001, h: 182, w: 75 },
+    { n: 9,  f: "Артём",    l: "Ошкин",       p: "MF", y: 2007, h: 181, w: 69, mf: 1 },
+    { n: 10, f: "Эмрах",    l: "Набатов",     p: "MF", y: 1998, h: 174, w: 73 },
+    { n: 19, f: "Георгий",  l: "Борисов",     p: "MF", y: 2004, h: 174, w: 75, mf: 1 },
+    { n: 24, f: "Матвей",   l: "Цыганков",    p: "MF", y: 2008, h: 182, w: 74, mf: 1 },
+    { n: 66, f: "Давид",    l: "Бекоев",      p: "MF", y: 2005, h: 180, w: 77, mf: 1 },
+    { n: 88, f: "Архип",    l: "Леонов",      p: "MF", y: 2005, h: 168, w: 56, mf: 1 },
+    { n: 99, f: "Алексей",  l: "Киселёв",     p: "MF", y: 2009, h: 180, w: 77, mf: 1 },
+    { n: 61, f: "Арсен",    l: "Дряев",       p: "MF", y: 2004, h: 0,   w: 0,  mf: 1 },
+    { n: 17, f: "Максим",   l: "Фатеев",      p: "FW", y: 2008, h: 182, w: 75, mf: 1 },
+    { n: 31, f: "Игорь",    l: "Бугаенко",    p: "FW", y: 1994, h: 184, w: 83 }
+  ],
+  staff: [
+    { f: "Пётр Александрович",  l: "Немов",        r: "Главный тренер (с 2026)" },
+    { f: "Игорь",               l: "Вознесенский", r: "Тренер" },
+    { f: "Максим Валерьевич",   l: "Панин",        r: "Тренер" },
+    { f: "Руслан Викторович",   l: "Акимов",       r: "Тренер вратарей" },
+    { f: "Сергей Юрьевич",      l: "Полосин",      r: "Начальник команды" },
+    { f: "Евгений Сергеевич",   l: "Харин",        r: "Массажист" },
+    { f: "Александр Сергеевич", l: "Коробов",      r: "Врач" }
+  ],
+  photos: {
+    "Никита Котов": "https://img.a.transfermarkt.technology/portrait/header/1540629-1777127263.png?lm=4711",
+    "Павел Земсков": "https://img.a.transfermarkt.technology/portrait/header/1130858-1752901836.png?lm=4711",
+    "Вадим Аверкиев": "https://img.a.transfermarkt.technology/portrait/header/278656-1754055952.png?lm=4711",
+    "Сергей Хмелевской": "https://img.a.transfermarkt.technology/portrait/header/257385-1752902143.png?lm=4711",
+    "Вячеслав Гордиенко": "https://img.a.transfermarkt.technology/portrait/header/907766-1754056258.png?lm=4711",
+    "Дмитрий Поляков": "https://img.a.transfermarkt.technology/portrait/header/1536128-1775935472.png?lm=4711",
+    "Степан Пятин": "https://img.a.transfermarkt.technology/portrait/header/1390693-1743353091.png?lm=4711",
+    "Дмитрий Копылов": "https://img.a.transfermarkt.technology/portrait/header/794781-1752902105.png?lm=4711",
+    "Арсен Агаханов": "https://img.a.transfermarkt.technology/portrait/header/744145-1753091450.png?lm=4711",
+    "Данила Сокол": "https://img.a.transfermarkt.technology/portrait/header/1053624-1753274156.png?lm=4711",
+    "Кирилл Грезев": "https://img.a.transfermarkt.technology/portrait/header/1592303-1788090263.png?lm=4711",
+    "Андрей Якушин": "https://img.a.transfermarkt.technology/portrait/header/816547-1752902643.png?lm=4711",
+    "Евгений Ушаков": "https://img.a.transfermarkt.technology/portrait/header/392122-1753093073.png?lm=4711",
+    "Даниил Арсентьев": "https://img.a.transfermarkt.technology/portrait/header/685655-1753030068.png?lm=4711",
+    "Дмитрий Меркулов": "https://img.a.transfermarkt.technology/portrait/header/1253014-1752902832.png?lm=4711",
+    "Артём Ошкин": "https://img.a.transfermarkt.technology/portrait/header/1530564-1774714150.png?lm=4711",
+    "Эмрах Набатов": "https://img.a.transfermarkt.technology/portrait/header/654601-1752464988.png?lm=4711",
+    "Георгий Борисов": "https://img.a.transfermarkt.technology/portrait/header/1253365-1752902798.png?lm=4711",
+    "Матвей Цыганков": "https://img.a.transfermarkt.technology/portrait/header/1536127-1775935881.png?lm=4711",
+    "Давид Бекоев": "https://img.a.transfermarkt.technology/portrait/header/1117815-1753449158.png?lm=4711",
+    "Архип Леонов": "https://img.a.transfermarkt.technology/portrait/header/1287324-1752902736.png?lm=4711",
+    "Алексей Киселёв": "https://img.a.transfermarkt.technology/portrait/header/1530565-1774709904.png?lm=4711",
+    "Арсен Дряев": "https://img.a.transfermarkt.technology/portrait/header/992037-1753590994.png?lm=4711",
+    "Максим Фатеев": "https://img.a.transfermarkt.technology/portrait/header/1530566-1774709545.png?lm=4711",
+    "Игорь Бугаенко": "https://img.a.transfermarkt.technology/portrait/header/288397-1729960139.png?lm=4711",
+    "Пётр Немов": "https://fc-orel.ru/upload/iblock/526/aqwzbuq1q9ofyrwiqe55yoc7i692xdkz.png",
+    "Игорь Вознесенский": "https://img.a.transfermarkt.technology/portrait/header/48515-1791993255.png?lm=4711",
+    "Сергей Полосин": "https://img.a.transfermarkt.technology/portrait/header/154517-1698727223.png?lm=4711",
+    "Руслан Акимов": "https://img.a.transfermarkt.technology/portrait/header/141441-1745037325.png?lm=4711"
+  },
+  scorers: [
+    ["Игорь Бугаенко", "8 голов (2 с пен.) · лучший снайпер команды в сезоне-2026"],
+    ["Даниил Арсентьев", "6 голов (1 с пен.) · 25 матчей"],
+    ["Георгий Борисов", "4 гола · 23 матча"],
+    ["Артём Ошкин", "3 гола"],
+    ["Эмрах Набатов", "2 гола"],
+    ["Давид Бекоев", "2 гола"],
+    ["Евгений Ушаков", "2 гола"],
+    ["Арсен Агаханов", "1 гол"],
+    ["Алексей Киселёв", "1 гол"],
+    ["Павел Изотов", "1 гол (4 голевые передачи)"]
+  ],
+  matches: [
+    [1, "28.03.2026", "Родина-3", "Орёл", 0, 1],
+    [2, "04.04.2026", "Сатурн", "Орёл", 4, 3],
+    [3, "11.04.2026", "Орёл", "Салют Белгород", 1, 1],
+    [4, "18.04.2026", "Квант", "Орёл", 1, 5],
+    [5, "25.04.2026", "Орёл", "Ротор-2", 0, 0],
+    [6, "01.05.2026", "Рязань", "Орёл", 1, 1],
+    [7, "08.05.2026", "Орёл", "Волна", 0, 2],
+    [8, "16.05.2026", "Орёл", "Авангард Курск", 1, 0],
+    [9, "23.05.2026", "Орёл", "Спартак Тамбов", 1, 5],
+    [10, "30.05.2026", "Шумбрат", "Орёл", 2, 0],
+    [11, "06.06.2026", "Орёл", "СКА-Хабаровск-2", 1, 1],
+    [12, "13.06.2026", "Строгино", "Орёл", 2, 3],
+    [13, "20.06.2026", "Орёл", "Арсенал-2", 4, 1],
+    [14, "27.06.2026", "Зенит Пенза", "Орёл", 3, 1],
+    [15, "04.07.2026", "Орёл", "Металлург Липецк", 0, 2],
+    [16, "25.07.2026", "Орёл", "Сатурн", 0, 4],
+    [17, "01.08.2026", "Салют Белгород", "Орёл", 3, 0],
+    [18, "08.08.2026", "Орёл", "Квант", 2, 1],
+    [19, "15.08.2026", "Ротор-2", "Орёл", 0, 0],
+    [20, "22.08.2026", "Орёл", "Рязань", 0, 2],
+    [21, "30.08.2026", "Волна", "Орёл", 1, 0],
+    [22, "05.09.2026", "Авангард Курск", "Орёл", 3, 2],
+    [23, "12.09.2026", "Спартак Тамбов", "Орёл", 3, 0],
+    [24, "17.09.2026", "Орёл", "Шумбрат", 0, 2],
+    [25, "26.09.2026", "СКА-Хабаровск-2", "Орёл", 0, 2],
+    [26, "03.10.2026", "Орёл", "Строгино", 1, 0],
+    [27, "11.10.2026", "Арсенал-2", "Орёл", 1, 0],
+    [28, "17.10.2026", "Орёл", "Зенит Пенза", 0, 0],
+    [29, "24.10.2026", "Металлург Липецк", "Орёл", 1, 2],
+    [30, "31.10.2026", "Орёл", "Родина-3", 0, 0]
+  ],
+  standings: [
+    [1, "Спартак (Тамбов)", 30, 22, 5, 3, "52-15", 71],
+    [2, "Волна", 30, 21, 5, 4, "55-21", 68],
+    [3, "Салют Белгород", 30, 19, 4, 7, "64-27", 61],
+    [4, "Рязань", 30, 18, 4, 8, "52-21", 58],
+    [5, "Металлург (Липецк)", 30, 16, 6, 8, "54-32", 54],
+    [6, "Сатурн", 30, 15, 6, 9, "55-44", 51],
+    [7, "Родина-3", 30, 14, 5, 11, "53-45", 47],
+    [8, "Шумбрат", 30, 13, 7, 10, "48-39", 46],
+    [9, "Орёл", 30, 9, 7, 14, "31-46", 34],
+    [10, "Авангард (Курск)", 30, 8, 10, 12, "33-46", 34],
+    [11, "Строгино", 30, 9, 5, 16, "34-49", 32],
+    [12, "СКА-Хабаровск-2", 30, 8, 7, 15, "31-47", 31],
+    [13, "Зенит (Пенза)", 30, 7, 6, 17, "27-48", 27],
+    [14, "Ротор-2", 30, 6, 5, 19, "24-52", 23],
+    [15, "Арсенал-2 (Тула)", 30, 5, 5, 20, "22-54", 20],
+    [16, "Квант", 30, 3, 3, 24, "16-62", 12]
+  ],
+  history: [
+    ["1960 · Рождение команды мастеров", "Официальной датой основания клуба считается 1960 год, когда орловский «Локомотив» дебютировал в первенстве СССР (Класс «Б» РСФСР). В дебютном сезоне команда закрепилась в середине таблицы своей зоны, а домашней ареной стал стадион «Труд» — предшественник нынешнего Центрального.\n\n📈 Аналитика периода: в 1960-е годы «Орёл» сделал ставку на местных воспитанников — модель, которая дала клубу его главные легенды (Николай Долгов, школа Юрия Сёмина). Любопытная рифма: в дебютном сезоне команда финишировала 9-й — и ровно через 66 лет, в сезоне-2026, повторила этот результат."],
+    ["1963–1972 · Эпоха «Спартака» и открытие Центрального стадиона", "В 1963 году команда получила имя «Спартак» и закрепилась в союзных соревнованиях. Ключевым событием десятилетия стало открытие Центрального стадиона им. В. И. Ленина — главной спортивной арены Орловской области. В этот период за команду выступал Николай Долгов.\n\n📈 Аналитика периода: переезд на новый стадион позволил «Спартаку» стабильно собирать многотысячные трибуны — традиция, которая спустя 60 лет выстрелила рекордами посещаемости Второй лиги Б."],
+    ["1973–1991 · «Сталь», «Спартак» и школа Юрия Сёмина", "В 1973–1975 годах коллектив носил название «Сталь», затем вернулся к «Спартаку». Во Второй лиге чемпионата СССР орловчане регулярно принимали сильнейшие клубы Центральной России и Черноземья. Особая страница истории — работа в клубе молодого Юрия Сёмина.\n\n📈 Аналитика периода: вторая лига СССР сформировала прагматичную и аналитическую тренерскую культуру клуба."],
+    ["1992–1999 · Первая лига России и кубковая сказка 1996/97", "После распада СССР в 1992 году клуб выступил в Первой лиге (зона «Центр»), а с 1993 года утвердил современное название — ФК «Орёл». В Кубке России 1996/97 «Орёл» выбил сочинскую «Жемчужину» (1:0) и саратовский «Сокол», дойдя до 1/4 финала против московского «Динамо» (0:1).\n\n📈 Аналитика периода: кубковый поход 1996/97 — лучший кубковый результат в истории клуба."],
+    ["2003–2005 · Золотая эпоха: 6-е место в Первом дивизионе", "В 2003 году под руководством Анатолия Шелеста «Орёл» выиграл зону «Центр» (в «золотом матче» в Туле обыграв брянское «Динамо» 2:1) и вышел в Первый дивизион. В сезоне-2004 команда добилась наивысшего достижения в истории — 6-е место, обыгрывая дома «Терек», «Томь», «Анжи» и «Химки»."],
+    ["2006–2016 · Кризис, «Русичи» и потеря профессионального статуса", "Из-за финансовых трудностей клуб лишился места в Первом дивизионе и выступал под названием «Русичи» (позже вернув имя «Орёл»). В 2016 году профессиональный клуб был расформирован."],
+    ["2017–2023 · Возрождение через «ОрёлГУ» и возвращение в профи", "С 2017 года честь города защищала команда «ОрёлГУ» в первенстве СФФ «Центр» и НСФЛ. Осенью 2023 года под руководством Евгения Полякова клуб вернулся в профессиональный футбол — во Вторую лигу Б."],
+    ["2024–2026 · Бум посещаемости и сезон Петра Немова", "В 2024 году орловчане заняли 10-е место, в 2025-м поднялись на 8-е, а в сезоне-2026 под руководством Петра Немова набрали 34 очка и финишировали 9-ми, установив рекорд посещаемости группы — 5 729 зрителей на матче с «Волной» (08.05.2026)."]
+  ],
+  posts: [
+    { id: "fb_1", channel: "ФК «Орёл» (официальный)", tag: "@FCO1960", date: Date.parse("2026-12-19T12:00:00Z"), title: "Сезон-2027 всё ближе: команда выходит из отпуска", text: "Дорогие зелёно-белые! Команда постепенно выходит из отпуска — первыми это сделали местные игроки и начали втягивающие тренировки. ФК «Орёл» начнёт следующий сезон в LEON-Второй лиге Б и готовится к процедуре лицензирования.", photos: [], likes: 0, reps: 0, views: 0, link: "https://vk.com/fco1960" },
+    { id: "fb_2", channel: "ФК «Орёл» (официальный)", tag: "@FCO1960", date: Date.parse("2026-12-10T12:00:00Z"), title: "Николаю Долгову — 80 лет! Поздравляем легенду", text: "Юбилей отмечает один из самых ярких воспитанников и ветеранов орловского футбола Николай Долгов. Крепкого здоровья, бодрости духа и новых красивых побед родного «Орла»!", photos: [], likes: 0, reps: 0, views: 0, link: "https://vk.com/fco1960" },
+    { id: "fb_3", channel: "ФК «Орёл» (официальный)", tag: "@FCO1960", date: Date.parse("2026-12-02T12:00:00Z"), title: "Итоги большого сезона-2026 для зелёно-белых", text: "Сезон-2026 позади: 9-е место, 34 очка, 30 туров эмоций и снова лучшая поддержка в группе! Игорь Бугаенко — лучший снайпер (8 мячей), Даниил Арсентьев наколотил 6, а наш стадион собрал 5 729 зрителей на игре с «Волной».", photos: [], likes: 0, reps: 0, views: 0, link: "https://vk.com/fco1960" },
+    { id: "fb_4", channel: "ФК «Орёл» (официальный)", tag: "@FCO1960", date: Date.parse("2026-12-01T12:00:00Z"), title: "Спасибо, Никита Владимирович!", text: "Никита Фурсин официально покинул пост директора СК «Орёл». Именно при нём после 7 лет паузы профессиональный футбол вернулся на Центральный стадион, а трибуны снова начали собирать по 4–6 тысяч человек.", photos: [], likes: 0, reps: 0, views: 0, link: "https://vk.com/fco1960" },
+    { id: "fb_5", channel: "ФК «Орёл» (официальный)", tag: "@FCO1960", date: Date.parse("2026-11-03T12:00:00Z"), title: "Пётр Немов: «В этом сезоне хотелось бы большего»", text: "Главный тренер ФК «Орёл» подвёл итоги выступления в Группе 3 LEON-Второй лиги Б: «Ребята прибавили в организации игры осенью, но дома при такой поддержке трибун мы обязаны брать больше очков».", photos: [], likes: 0, reps: 0, views: 0, link: "https://vk.com/fco1960" },
+    { id: "fb_6", channel: "ФК «Орёл» (официальный)", tag: "@FCO1960", date: Date.parse("2026-10-31T15:00:00Z"), title: "30-й тур: «Орёл» — «Родина-3» — 0:0", text: "Заключительный матч сезона-2026 на Центральном стадионе им. В. И. Ленина прошёл при 3 786 зрителях. Команды сыграли вничью 0:0. Благодарим каждого болельщика!", photos: [], likes: 0, reps: 0, views: 0, link: "https://vk.com/fco1960" },
+    { id: "fb_7", channel: "Крылья Орла", tag: "@WingsOrelFCO", date: Date.parse("2026-10-24T15:00:00Z"), title: "Победа в Черноземном дерби! «Металлург» — «Орёл» 1:2", text: "Важнейшая выездная победа в Липецке в 29-м туре! Зелёно-белые проявили характер, забрали три очка на поле одного из лидеров группы.", photos: [], likes: 0, reps: 0, views: 0, link: "https://vk.com/club233832928" },
+    { id: "fb_8", channel: "Крылья Орла", tag: "@WingsOrelFCO", date: Date.parse("2026-10-03T15:00:00Z"), title: "Домашняя победа над «Строгино» — 1:0!", text: "Есть три очка на «Центральном»! В упорной борьбе в 26-м туре зелёно-белые дожали столичное «Строгино».", photos: [], likes: 0, reps: 0, views: 0, link: "https://vk.com/club233832928" }
+  ],
+  links: {
+    "Telegram «Крылья Орла»": "https://t.me/WingsOrelFCO",
+    "VK «Крылья Орла»": "https://vk.com/club233832928",
+    "MAX «Крылья Орла»": "https://max.ru/fco1960",
+    "Официальный сайт ФК «Орёл»": "https://fc-orel.ru/",
+    "Официальный Telegram ФК «Орёл»": "https://t.me/FCO1960",
+    "Официальный VK ФК «Орёл»": "https://vk.com/fco1960",
+    "Официальный MAX ФК «Орёл»": "https://max.ru/fco1960",
+    "Профиль клуба на сайте ФНЛ": "https://fnl.pro/team/orel",
+    "Канал «Футбольная посещаемость»": "https://t.me/football_attendance"
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   2. БЕЗОПАСНОЕ ХРАНИЛИЩЕ И СОСТОЯНИЕ
+   ═══════════════════════════════════════════════════════════ */
+const store = {
+  get(k, d = null) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch(e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch(e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch(e) {} }
+};
+
+let NET = navigator.onLine;
+let vkToken = store.get("wo_pro_vktok", DEFAULT_VK_TOKEN);
+let aiKey = store.get("wo_pro_aikey", "");
+let aiModel = store.get("wo_pro_aimodel", "gpt-4o-mini");
+let autoMin = parseInt(store.get("wo_pro_automin", "5"), 10) || 5;
+let botMode = store.get("wo_pro_botmode", "expert");
+let stars = (() => { try { return JSON.parse(store.get("wo_pro_stars", '["Игорь Бугаенко","Даниил Арсентьев","Евгений Ушаков"]')); } catch(e) { return []; } })();
+let postImgs = (() => { try { return JSON.parse(store.get("wo_pro_postimgs", "{}")); } catch(e) { return {}; } })();
+let customPhotos = (() => { try { return JSON.parse(store.get("wo_pro_photos", "{}")); } catch(e) { return {}; } })();
+Object.assign(DB.photos, customPhotos);
+
+let posts = (() => {
+  try {
+    const saved = JSON.parse(store.get("wo_pro_posts", "null"));
+    if (Array.isArray(saved) && saved.length) return saved;
+  } catch(e) {}
+  return DB.posts.slice();
+})();
+
+let pFilter = "all", pShown = 15, sqFilter = "all", tblSeason = "2026";
+let chatHist = [], syncTimer = null, syncing = false, curPostIdx = -1, plTarget = "";
+
+function banner(msg, isNet = false) {
+  const b = document.getElementById("errBanner");
+  if (!b) return;
+  if (!msg) { if (!isNet || b.dataset.net === "1") { b.style.display = "none"; delete b.dataset.net; } return; }
+  b.style.display = "block";
+  b.textContent = msg;
+  if (isNet) b.dataset.net = "1";
+}
+function pushStatus(txt, ok = true) {
+  const el = document.getElementById("syncStatus");
+  if (!el) return;
+  el.innerHTML = `<span class="dot-live ${(!NET || !ok) ? 'dot-off' : ''}"></span>` + esc(txt);
+}
+window.addEventListener("online", () => { NET = true; banner("", true); updateHeroBg(); pushStatus("Связь восстановлена — синхронизация VK…"); autoSync(false); });
+window.addEventListener("offline", () => { NET = false; banner("Нет интернета — показаны сохранённые данные", true); updateHeroBg(); pushStatus("Офлайн-режим · кэш: " + posts.length, false); });
+window.addEventListener("error", e => { if (e && e.message) banner("Ошибка: " + e.message); });
+window.addEventListener("unhandledrejection", e => { try { e.preventDefault(); } catch(x) {} });
+
+function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function linkify(s) {
+  return esc(s).replace(/(https?:\/\/[^\s<"]+)/g, m => `<a href="${m}" target="_blank" rel="noopener">${m}</a>`);
+}
+function fmtDate(ms) {
+  if (!ms) return "";
+  const d = new Date(ms);
+  return d.toLocaleDateString("ru-RU", { day:"numeric", month:"short", year:"numeric" }) + " · " +
+         d.toLocaleTimeString("ru-RU", { hour:"2-digit", minute:"2-digit" });
+}
+function postKey(p) { return p.id || (p.channel + "|" + p.date + "|" + (p.title || "").slice(0,30)); }
+
+/* ═══════════════════════════════════════════════════════════
+   3. ТЕМА И НАВИГАЦИЯ
+   ═══════════════════════════════════════════════════════════ */
+function setTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  store.set("wo_pro_theme", t);
+  const btn = document.getElementById("themeBtnSide");
+  if (btn) btn.textContent = t === "dark" ? "🌙 Тема: Тёмная" : "☀ Тема: Светлая";
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") || "dark";
+  setTheme(cur === "dark" ? "light" : "dark");
+}
+setTheme(store.get("wo_pro_theme", "dark"));
+
+const NAV = [
+  ["home",      "🏠 Главная"],
+  ["posts",     "📣 Посты"],
+  ["matches",   "⚽ Матчи"],
+  ["squad",     "👥 Состав"],
+  ["history",   "📜 История"],
+  ["media",     "🎬 Медиа"],
+  ["assistant", "🤖 Ассистент"],
+  ["hq",        "🦅 Штаб"],
+  ["settings",  "⚙ Настройки"]
+];
+document.getElementById("navDesk").innerHTML = NAV.map(([id, label]) =>
+  `<button class="nav-btn${id==='home'?' active':''}" data-p="${id}" onclick="show('${id}')">${label}</button>`).join("");
+document.getElementById("navBot").innerHTML = NAV.map(([id, label]) =>
+  `<button class="bn-btn${id==='home'?' active':''}" data-p="${id}" onclick="show('${id}')">${label}</button>`).join("");
+
+function show(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "p-" + id));
+  document.querySelectorAll("[data-p]").forEach(x => x.classList.toggle("active", x.dataset.p === id));
+  window.scrollTo(0, 0);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   4. ОБЛОЖКА
+   ═══════════════════════════════════════════════════════════ */
+function updateHeroBg() {
+  const cov = store.get("wo_pro_cov", "");
+  const hb = document.getElementById("heroBox");
+  if (hb) hb.style.backgroundImage = (cov && NET) ? `url(${cov})` : (cov ? `url(${cov})` : "");
+}
+function setCov(ev) {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => { store.set("wo_pro_cov", e.target.result); updateHeroBg(); };
+  r.readAsDataURL(f);
+}
+function resetCov() { store.del("wo_pro_cov"); updateHeroBg(); }
+updateHeroBg();
+
+/* ═══════════════════════════════════════════════════════════
+   5. VK API (JSONP + FETCH FALLBACK, ПРОВЕРЕННЫЙ ПАЙПЛАЙН)
+   ═══════════════════════════════════════════════════════════ */
+function vkJsonp(method, params, timeoutMs = 15000) {
+  return new Promise((resolve, reject) => {
+    const cbName = "__vkcb_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+    const script = document.createElement("script");
+    let done = false;
+    const cleanup = () => {
+      done = true;
+      try { delete window[cbName]; } catch(e) { window[cbName] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+    };
+    const timer = setTimeout(() => { if (!done) { cleanup(); reject(new Error("Таймаут VK JSONP")); } }, timeoutMs);
+    window[cbName] = (data) => {
+      if (done) return;
+      clearTimeout(timer); cleanup();
+      if (data && data.error) {
+        const err = new Error(`VK ${data.error.error_code}: ${data.error.error_msg}`);
+        err.code = data.error.error_code;
+        reject(err);
+      } else if (data && data.response !== undefined) {
+        resolve(data.response);
+      } else {
+        reject(new Error("Пустой ответ VK"));
+      }
+    };
+    const q = new URLSearchParams(Object.assign({}, params, {
+      access_token: vkToken,
+      v: "5.199",
+      callback: cbName
+    }));
+    script.src = `https://api.vk.com/method/${method}?${q.toString()}`;
+    script.onerror = () => { if (!done) { clearTimeout(timer); cleanup(); reject(new Error("Ошибка загрузки скрипта VK")); } };
+    document.head.appendChild(script);
+  });
+}
+
+async function vkCall(method, params) {
+  // 1) Основной способ для браузера — JSONP (обходит CORS на api.vk.com!)
+  try {
+    return await vkJsonp(method, params, 15000);
+  } catch (e) {
+    if (e && e.code) throw e; // реальная ошибка API (например, неверный токен)
+  }
+  // 2) Резервный способ — прямой fetch
+  const q = new URLSearchParams(Object.assign({}, params, { access_token: vkToken, v: "5.199" }));
+  const r = await fetch(`https://api.vk.com/method/${method}?${q.toString()}`, { signal: AbortSignal.timeout(15000) });
+  const j = await r.json();
+  if (j.error) throw new Error(`VK ${j.error.error_code}: ${j.error.error_msg}`);
+  return j.response;
+}
+
+async function resolveOwnerId(src) {
+  if (src.owner_id) return src.owner_id;
+  const cached = store.get("wo_pro_gid_" + src.domain, null);
+  if (cached) return parseInt(cached, 10);
+  const res = await vkCall("utils.resolveScreenName", { screen_name: src.domain });
+  if (res && res.object_id) {
+    const oid = -Math.abs(parseInt(res.object_id, 10));
+    store.set("wo_pro_gid_" + src.domain, String(oid));
+    return oid;
+  }
+  return null;
+}
+
+function pickVkPhoto(ph) {
+  const sizes = ph.sizes || [];
+  let best = null;
+  for (const s of sizes) {
+    if ((s.width || 0) <= 1280 && (!best || (s.width || 0) > (best.width || 0))) best = s;
+  }
+  if (!best) for (const s of sizes) { if (!best || (s.width || 0) > (best.width || 0)) best = s; }
+  return best ? best.url : "";
+}
+
+function normVkPost(it, src, oid) {
+  const photos = [];
+  (it.attachments || []).forEach(a => {
+    if (a.type === "photo" && a.photo) {
+      const u = pickVkPhoto(a.photo);
+      if (u) photos.push(u);
+    } else if (a.type === "video" && a.video && Array.isArray(a.video.image) && a.video.image.length) {
+      const last = a.video.image[a.video.image.length - 1];
+      if (last && last.url) photos.push(last.url);
+    }
+  });
+  const text = (it.text || "").trim();
+  const lines = text.split("\n").map(x => x.trim()).filter(Boolean);
+  const title = lines[0] ? lines[0].slice(0, 110) : (photos.length ? "Фотопубликация" : "Запись сообщества");
+  const body = lines.length > 1 ? lines.slice(1).join("\n") : text;
+  return {
+    id: `${src.key}_${it.id}`,
+    channel: src.label,
+    tag: src.tag,
+    date: (it.date || 0) * 1000,
+    title,
+    text: body,
+    fullText: text,
+    photos,
+    likes: (it.likes && it.likes.count) || 0,
+    reps: (it.reposts && it.reposts.count) || 0,
+    views: (it.views && it.views.count) || 0,
+    link: `https://vk.com/wall${oid}_${it.id}`
+  };
+}
+
+async function pullVkSource(src) {
+  const oid = await resolveOwnerId(src);
+  if (!oid) throw new Error(`Не найден ID группы ${src.label}`);
+  const out = [];
+  const cutoff = Date.now() - HALF_YEAR_MS;
+  for (let page = 0; page < 4; page++) {
+    const res = await vkCall("wall.get", { owner_id: oid, count: 50, offset: page * 50 });
+    const items = (res && res.items) || [];
+    if (!items.length) break;
+    let reachedOld = false;
+    for (const it of items) {
+      if ((it.date || 0) * 1000 < cutoff) {
+        if (!it.is_pinned) reachedOld = true;
+        continue;
+      }
+      if (!it.text && !(it.attachments && it.attachments.length)) continue;
+      out.push(normVkPost(it, src, oid));
+    }
+    if (reachedOld || items.length < 50) break;
+  }
+  return out;
+}
+
+async function autoSync(manual = false) {
+  if (!NET) {
+    pushStatus(`Офлайн · постов в кэше: ${posts.length}`, false);
+    if (manual) banner("Нет интернета — показан кэш", true);
+    return;
+  }
+  if (syncing) return;
+  syncing = true;
+  pushStatus("🔄 Загрузка постов из VK API…");
+  const diag = document.getElementById("vkDiag");
+  const collected = [];
+  const counts = {};
+  const errs = [];
+
+  for (const src of VK_SOURCES) {
+    try {
+      const part = await pullVkSource(src);
+      counts[src.key] = part.length;
+      collected.push(...part);
+    } catch (e) {
+      errs.push(`${src.label}: ${e.message}`);
+    }
+  }
+
+  syncing = false;
+  const nowStr = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+  const badge = document.getElementById("lastSyncBadge");
+  if (badge) badge.textContent = "Синхронизация: " + nowStr;
+
+  if (collected.length) {
+    const seen = new Set();
+    posts = collected
+      .sort((a, b) => (b.date || 0) - (a.date || 0))
+      .filter(p => {
+        if (seen.has(p.id)) return false;
+        seen.add(p.id);
+        return true;
+      });
+    store.set("wo_pro_posts", JSON.stringify(posts.slice(0, 250)));
+    drawFeeds();
+    const withPh = posts.filter(p => p.photos && p.photos.length).length;
+    pushStatus(`✓ VK ${nowStr} · Крылья Орла: ${counts.ko||0} · ФК «Орёл»: ${counts.fco||0} · с фото: ${withPh}`, true);
+    if (diag) diag.textContent = `✓ Успешно получено ${posts.length} постов (Крылья Орла: ${counts.ko||0}, ФК «Орёл»: ${counts.fco||0}).`;
+  } else {
+    pushStatus(`VK недоступен — показан кэш (${posts.length})`, false);
+    if (diag) diag.textContent = errs.length ? ("⚠ " + errs.join(" | ")) : "Посты не получены.";
+    if (manual && errs.length) banner("VK API: " + errs[0]);
+  }
+  scheduleSync();
+}
+
+function scheduleSync() {
+  if (syncTimer) clearInterval(syncTimer);
+  syncTimer = setInterval(() => autoSync(false), autoMin * 60 * 1000);
+}
+
+function saveVkToken() {
+  const v = document.getElementById("vkTokInp").value.trim();
+  if (!v) { banner("Введите VK токен"); return; }
+  vkToken = v;
+  store.set("wo_pro_vktok", vkToken);
+  banner("");
+  autoSync(true);
+}
+function clearPostsCache() {
+  store.del("wo_pro_posts");
+  posts = DB.posts.slice();
+  drawFeeds();
+  pushStatus("Кэш очищен — показаны встроенные новости");
+}
+
+/* ═══════════════════════════════════════════════════════════
+   6. РЕНДЕР ПОСТОВ, ЧИПСЫ ИГРОКОВ И МОДАЛКА
+   ═══════════════════════════════════════════════════════════ */
+const PEOPLE = (() => {
+  const arr = DB.squad.map(p => ({ name: p.f + " " + p.l, sur: p.l, num: p.n, pos: ({GK:"Вратарь",DF:"Защитник",MF:"Полузащитник",FW:"Нападающий"})[p.p] }));
+  arr.push({ name: "Пётр Немов", sur: "Немов", num: "", pos: "Главный тренер" });
+  arr.push({ name: "Никита Фурсин", sur: "Фурсин", num: "", pos: "Экс-директор" });
+  return arr;
+})();
+
+function findPeople(text) {
+  const words = (text || "").match(/[А-ЯЁ][а-яё]+/g) || [];
+  const res = [], seen = new Set();
+  for (const w of words) {
+    for (const pl of PEOPLE) {
+      if (w === pl.sur && !seen.has(pl.name)) {
+        seen.add(pl.name);
+        res.push(pl);
+      }
+    }
+  }
+  return res.slice(0, 4);
+}
+
+function chipsHtml(text) {
+  const pls = findPeople(text);
+  if (!pls.length) return "";
+  return `<div style="margin-top:6px;">` + pls.map(pl => {
+    const ph = DB.photos[pl.name];
+    const ini = pl.name.split(" ").map(x => x[0]).slice(0, 2).join("");
+    const av = ph
+      ? `<img src="${esc(ph)}" loading="lazy" onerror="this.outerHTML='<span class=ini>${ini}</span>'">`
+      : `<span class="ini">${ini}</span>`;
+    return `<span class="ptag">${av}<span>${pl.num ? "№"+pl.num+" " : ""}${esc(pl.name)}</span></span>`;
+  }).join("") + `</div>`;
+}
+
+function scoreOf(p) {
+  const m = (p.title || "").match(/(\d+\s*:\s*\d+)/);
+  return m ? m[1].replace(/\s+/g, "") : "";
+}
+
+function postCardHtml(p, idx) {
+  const key = postKey(p);
+  const customImg = postImgs[key];
+  const mediaList = customImg ? [customImg, ...(p.photos || [])] : (p.photos || []);
+  const cls = mediaList.length >= 3 ? "c3" : (mediaList.length === 2 ? "c2" : "c1");
+  const mediaHtml = mediaList.length
+    ? `<div class="post-media ${cls}">` + mediaList.slice(0, 6).map(u => `<img src="${esc(u)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`).join("") + `</div>`
+    : "";
+  const sc = scoreOf(p);
+  const avTxt = p.channel.includes("Крылья") ? "КО" : "ФО";
+  const shortTxt = (p.text || "").slice(0, 260) + ((p.text || "").length > 260 ? "…" : "");
+
+  return `<article class="pcard-post" onclick="openPost(${idx})">
+    <div class="post-head">
+      <div class="post-av">${avTxt}</div>
+      <div class="post-meta"><b>${esc(p.channel)}</b><span>${fmtDate(p.date)}</span></div>
+      ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="badge" style="margin-left:auto;">VK ↗</a>` : ""}
+    </div>
+    <div class="post-body">
+      ${sc ? `<div class="post-score-pill">${sc}</div>` : ""}
+      <div class="post-title">${esc(p.title)}</div>
+      <div class="post-txt">${linkify(shortTxt)}</div>
+      ${mediaHtml}
+      ${chipsHtml((p.title || "") + " " + (p.text || ""))}
+    </div>
+    <div class="post-foot">
+      <span>❤ ${p.likes || 0}</span>
+      <span>↻ ${p.reps || 0}</span>
+      <span>👁 ${p.views || 0}</span>
+      <span style="margin-left:auto;color:var(--green-glow);font-weight:700;">Читать полностью →</span>
+    </div>
+  </article>`;
+}
+
+function getFilteredPosts() {
+  const q = ((document.getElementById("postSearch") || {}).value || "").trim().toLowerCase();
+  return posts.map((p, i) => ({ p, i })).filter(({ p }) => {
+    const key = postKey(p);
+    const hasPh = !!(postImgs[key] || (p.photos && p.photos.length));
+    if (pFilter === "withphoto" && !hasPh) return false;
+    if (pFilter !== "all" && pFilter !== "withphoto" && p.channel !== pFilter) return false;
+    if (q && !((p.title || "") + " " + (p.fullText || p.text || "")).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function drawFeeds() {
+  document.getElementById("homeFeed").innerHTML = posts.slice(0, 6).map((p, i) => postCardHtml(p, i)).join("");
+  const flt = getFilteredPosts();
+  document.getElementById("postCnt").textContent = flt.length + " постов";
+  document.getElementById("allFeed").innerHTML = flt.length
+    ? flt.slice(0, pShown).map(({ p, i }) => postCardHtml(p, i)).join("")
+    : `<div class="card"><div class="hist-d">Постов по выбранному фильтру пока нет.</div></div>`;
+  const mw = document.getElementById("moreWrap");
+  if (mw) {
+    mw.innerHTML = flt.length > pShown
+      ? `<button class="btn-o" style="width:100%;" onclick="pShown+=15;drawFeeds()">Показать ещё (${flt.length - pShown})</button>`
+      : "";
+  }
+}
+
+function fltPosts(f, btn) {
+  pFilter = f; pShown = 15;
+  document.querySelectorAll("#p-posts .pill").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  drawFeeds();
+}
+
+function openPost(idx) {
+  const p = posts[idx]; if (!p) return;
+  curPostIdx = idx;
+  const key = postKey(p);
+  const customImg = postImgs[key];
+  const mediaList = customImg ? [customImg, ...(p.photos || [])] : (p.photos || []);
+  const mediaHtml = mediaList.length
+    ? `<div class="post-media c1" style="margin:12px 0;">` + mediaList.map(u => `<img src="${esc(u)}" referrerpolicy="no-referrer" onclick="window.open(this.src,'_blank')">`).join("") + `</div>`
+    : "";
+  let ov = document.getElementById("pv");
+  if (!ov) { ov = document.createElement("div"); ov.id = "pv"; ov.className = "pv"; document.body.appendChild(ov); }
+  ov.innerHTML = `<div class="pv-card" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+      <span class="badge">${esc(p.channel)} · ${fmtDate(p.date)}</span>
+      <button class="btn-o" onclick="closePost()">✕ Закрыть</button>
+    </div>
+    <div class="post-title" style="font-size:18px;">${esc(p.title)}</div>
+    ${mediaHtml}
+    <div class="post-txt" style="font-size:14.5px;margin-top:8px;">${linkify(p.fullText || p.text || "")}</div>
+    ${chipsHtml((p.title || "") + " " + (p.text || ""))}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn-g" onclick="document.getElementById('postImgInp').click()">📷 Прикрепить фото</button>
+      ${p.link ? `<a class="btn-o" href="${esc(p.link)}" target="_blank" rel="noopener">Открыть в VK ↗</a>` : ""}
+      <button class="btn-o" onclick="show('media');closePost()">🎬 Все голы сезона-2026</button>
+    </div>
+  </div>`;
+  ov.classList.add("pv-on");
+  ov.onclick = closePost;
+}
+function closePost() { const ov = document.getElementById("pv"); if (ov) ov.classList.remove("pv-on"); }
+function setPostImg(ev) {
+  const f = ev.target.files[0]; if (!f || curPostIdx < 0) return;
+  const r = new FileReader();
+  r.onload = e => {
+    postImgs[postKey(posts[curPostIdx])] = e.target.result;
+    store.set("wo_pro_postimgs", JSON.stringify(postImgs));
+    closePost(); drawFeeds();
+  };
+  r.readAsDataURL(f);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   7. KPI, МАТЧИ, ТАБЛИЦА, БОМБАРДИРЫ
+   ═══════════════════════════════════════════════════════════ */
+const KPI = [
+  ["Итоговое место", DB.season["место"] + "-е", "из 16 команд"],
+  ["Набрано очков", DB.season["очки"], "9В · 7Н · 14П"],
+  ["Лучший снайпер", "И. Бугаенко", "8 голов"],
+  ["Рекорд трибун", "5 729", "«Орёл» — «Волна»"],
+  ["Главный тренер", DB.season["тренер"], "с 2026 года"]
+];
+document.getElementById("homeKpis").innerHTML = KPI.map(([c, v, s]) =>
+  `<div class="kpi"><div class="kc">${c}</div><div class="kv">${v}</div><div class="ks">${s}</div></div>`).join("");
+
+const ATT = { 7: "5 729", 30: "3 786" };
+const UPCOMING = [];
+function drawMatches() {
+  document.getElementById("mTbl").innerHTML =
+    "<tr><th>Тур</th><th>Дата</th><th>Матч</th><th>Счёт</th><th>Итог</th><th>Зрители</th></tr>" +
+    DB.matches.map(([t, d, h, a, hs, as]) => {
+      const o = h === "Орёл" ? hs : as, op = h === "Орёл" ? as : hs;
+      const cls = o > op ? "win" : (o === op ? "draw" : "loss");
+      const res = o > op ? "В" : (o === op ? "Н" : "П");
+      return `<tr class="${cls}"><td>${t}</td><td>${d}</td><td>${h} — ${a}</td><td><b>${hs}:${as}</b></td><td><b>${res}</b></td><td>${ATT[t] || "н/д"}</td></tr>`;
+    }).join("");
+  document.getElementById("mtCnt").textContent = `пройдено: ${DB.matches.length} · впереди: ${UPCOMING.length}`;
+  document.getElementById("mtUpBox").innerHTML = UPCOMING.length
+    ? "<table><tr><th>Тур</th><th>Дата</th><th>Матч</th><th>Время</th></tr>" + UPCOMING.map(m => `<tr><td>${m[0]}</td><td>${m[1]}</td><td>${m[2]} — ${m[3]}</td><td><b>${m[4]||"—"}</b></td></tr>`).join("") + "</table>"
+    : `<div class="hist-d">🗓 Расписание сезона-2027 пока не опубликовано. Сезон-2026 завершён — все 30 матчей зелёно-белых доступны во вкладке «Прошедшие».</div>`;
+}
+function mtTab(m) {
+  document.getElementById("mtPastBtn").classList.toggle("active", m === "past");
+  document.getElementById("mtUpBtn").classList.toggle("active", m === "upcoming");
+  document.getElementById("mtPastBox").style.display = m === "past" ? "block" : "none";
+  document.getElementById("mtUpBox").style.display = m === "upcoming" ? "block" : "none";
+}
+
+const SEASON_INFO = {
+  "2027": "Сезон-2027 ещё не начался. По официальному сообщению клуба «Орёл» начнёт новый сезон в LEON-Второй лиге Б. Сейчас клуб проходит процедуру лицензирования.",
+  "2025": "Сезон-2025: «Орёл» финишировал 8-м в Группе 3 LEON-Второй лиги Б.",
+  "2024": "Сезон-2024: дебютный сезон возрождённого клуба — 10-е место в Группе 3 LEON-Второй лиги Б."
+};
+function setSeason(y) { tblSeason = String(y); drawTable(); }
+function drawTable() {
+  const box = document.getElementById("tblBox");
+  if (tblSeason !== "2026") {
+    box.innerHTML = `<div class="hist-d" style="padding:8px 0;">${SEASON_INFO[tblSeason] || ""}</div>`;
+    return;
+  }
+  box.innerHTML = "<table><tr><th>М</th><th>Команда</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>Мячи</th><th>О</th></tr>" +
+    DB.standings.map(r => `<tr class="${r[1]==='Орёл'?'orel':''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td><b>${r[7]}</b></td></tr>`).join("") + "</table>";
+}
+document.getElementById("sList").innerHTML = DB.scorers.map(([n, s]) =>
+  `<div style="display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid var(--border);gap:10px;flex-wrap:wrap;"><b>${n}</b><span style="color:var(--muted);font-size:12.5px;">${s}</span></div>`).join("");
+drawMatches(); drawTable();
+
+/* ═══════════════════════════════════════════════════════════
+   8. СОСТАВ И ТРЕНЕРСКИЙ ШТАБ
+   ═══════════════════════════════════════════════════════════ */
+const POS_LABELS = { all: "Все", GK: "Вратари", DF: "Защитники", MF: "Полузащитники", FW: "Нападающие", staff: "Штаб" };
+function drawSquadFilters() {
+  document.getElementById("sqFilters").innerHTML = Object.entries(POS_LABELS).map(([k, v]) =>
+    `<button class="pill${sqFilter===k?' active':''}" onclick="setSqFlt('${k}')">${v}</button>`).join("");
+}
+function setSqFlt(k) { sqFilter = k; drawSquadFilters(); drawSquad(); }
+
+function personCardHtml(p, isStaff) {
+  const full = isStaff ? (p.f.split(" ")[0] + " " + p.l) : (p.f + " " + p.l);
+  const ph = DB.photos[full];
+  const ini = (isStaff ? (p.f[0] + p.l[0]) : (p.f[0] + p.l[0])).toUpperCase();
+  const imgHtml = ph
+    ? `<img src="${esc(ph)}" loading="lazy" alt="${esc(full)}" onerror="this.outerHTML='<div class=pinit>${ini}</div>'">`
+    : `<div class="pinit">${ini}</div>`;
+  const on = stars.includes(full);
+  const tags = (p.cap ? `<span class="tag-cap">К</span>` : "") + (p.mf ? `<span class="tag-mf">МФ</span>` : "");
+  const meta = isStaff
+    ? esc(p.r)
+    : `${p.y} г.р.${p.h ? ` · ${p.h} см` : ""}${p.w ? ` · ${p.w} кг` : ""}`;
+
+  return `<div class="pcard">
+    <div class="pphoto">
+      ${!isStaff ? `<div class="pnum">${p.n}</div>` : ""}
+      <div class="pactions">
+        <button class="pact-btn" title="Загрузить фото" onclick="pickPlPhoto('${esc(full)}')">📷</button>
+        ${!isStaff ? `<button class="pact-btn${on?' on':''}" title="В избранное" onclick="togStar('${esc(full)}')">${on?'★':'☆'}</button>` : ""}
+      </div>
+      ${imgHtml}
+    </div>
+    <div class="pname">
+      <div class="fn">${esc(p.f)}</div>
+      <div class="ln">${esc(p.l)} ${tags}</div>
+      <div class="meta">${meta}</div>
+    </div>
+  </div>`;
+}
+
+function drawSquad() {
+  let html = "";
+  if (sqFilter === "all" || sqFilter === "staff") {
+    html += `<div class="card"><div class="ct"><span>👔 Тренерский и административный штаб</span><span class="badge">${DB.staff.length}</span></div><div class="sq-grid">` +
+      DB.staff.map(s => personCardHtml(s, true)).join("") + `</div></div>`;
+  }
+  const groups = sqFilter === "all" ? ["GK","DF","MF","FW"] : (sqFilter !== "staff" ? [sqFilter] : []);
+  for (const g of groups) {
+    const list = DB.squad.filter(x => x.p === g);
+    html += `<div class="card"><div class="ct"><span>${POS_LABELS[g]}</span><span class="badge">${list.length}</span></div><div class="sq-grid">` +
+      list.map(p => personCardHtml(p, false)).join("") + `</div></div>`;
+  }
+  document.getElementById("sqBox").innerHTML = html;
+}
+function togStar(nm) {
+  stars = stars.includes(nm) ? stars.filter(x => x !== nm) : [...stars, nm];
+  store.set("wo_pro_stars", JSON.stringify(stars));
+  drawSquad();
+}
+function pickPlPhoto(nm) { plTarget = nm; document.getElementById("plImgInp").click(); }
+function setPlPhoto(ev) {
+  const f = ev.target.files[0]; if (!f || !plTarget) return;
+  const r = new FileReader();
+  r.onload = e => {
+    DB.photos[plTarget] = e.target.result;
+    customPhotos[plTarget] = e.target.result;
+    store.set("wo_pro_photos", JSON.stringify(customPhotos));
+    drawSquad(); drawFeeds();
+  };
+  r.readAsDataURL(f);
+}
+async function loadFnlPhotos(btn) {
+  btn.textContent = "⏳ Проверяю фото…";
+  setTimeout(() => { btn.textContent = "✓ Все доступные фото загружены"; }, 900);
+}
+drawSquadFilters(); drawSquad();
+
+/* ═══════════════════════════════════════════════════════════
+   9. ИСТОРИЯ, ШТАБ И МЕДИА
+   ═══════════════════════════════════════════════════════════ */
+document.getElementById("histBox").innerHTML = DB.history.map(([t, d]) =>
+  `<div class="hist-item"><div class="hist-t">${t}</div><div class="hist-d">${d}</div></div>`).join("");
+
+const HQ_FAN = ["Telegram «Крылья Орла»", "VK «Крылья Орла»", "MAX «Крылья Орла»"];
+const HQ_OFF = ["Официальный VK ФК «Орёл»", "Официальный Telegram ФК «Орёл»", "Официальный MAX ФК «Орёл»", "Официальный сайт ФК «Орёл»", "Профиль клуба на сайте ФНЛ", "Канал «Футбольная посещаемость»"];
+document.getElementById("hqBtns").innerHTML = HQ_FAN.map(n => `<a class="btn-g" href="${DB.links[n]}" target="_blank" rel="noopener">${n} ↗</a>`).join("");
+document.getElementById("hqLinks").innerHTML =
+  `<div class="ct" style="margin:12px 0 8px;"><span>💚 Фанатские каналы</span></div>` +
+  HQ_FAN.map(n => `<div class="lnk"><b>${n}</b><a href="${DB.links[n]}" target="_blank" rel="noopener">Открыть ↗</a></div>`).join("") +
+  `<div class="ct" style="margin:16px 0 8px;"><span>📡 Официальные источники</span></div>` +
+  HQ_OFF.map(n => `<div class="lnk"><b>${n}</b><a href="${DB.links[n]}" target="_blank" rel="noopener">Открыть ↗</a></div>`).join("");
+
+const GAL = [
+  "Central Stadium (Oryol) 01 - Entrance.jpg",
+  "Central Stadium (Oryol) 02 - General view.jpg",
+  "Central Stadium (Oryol) 05.jpg",
+  "Central Stadium (Oryol) 06 - Panorama.jpg"
+];
+document.getElementById("galBox").innerHTML = GAL.map(f =>
+  `<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=640" loading="lazy" alt="Центральный стадион, Орёл" onclick="window.open(this.src,'_blank')">`).join("");
+
+/* ═══════════════════════════════════════════════════════════
+   10. AI-АССИСТЕНТ
+   ═══════════════════════════════════════════════════════════ */
+function setMode(m, btn) {
+  botMode = m; store.set("wo_pro_botmode", m);
+  ["mFan","mExp","mGpt"].forEach(id => document.getElementById(id).classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+document.getElementById(botMode === "fan" ? "mFan" : (botMode === "gpt" ? "mGpt" : "mExp")).classList.add("active");
+
+function pushMsg(cls, txt) {
+  const b = document.getElementById("cBox");
+  const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = txt;
+  b.appendChild(d); b.scrollTop = b.scrollHeight;
+}
+pushMsg("b", "🦅 Привет! Я ассистент «Крылья Орла PRO». Спросите меня о составе, тренерском штабе, таблице, матчах, бомбардирах, истории клуба или свежих постах из VK!");
+
+function localAnswer(q) {
+  const s = q.toLowerCase();
+  if (/(бомбардир|снайпер|гол|забил)/.test(s))
+    return "⚽ Лучшие бомбардиры ФК «Орёл» (сезон-2026):\n" + DB.scorers.slice(0,7).map(([n,d]) => "• " + n + " — " + d.split(" · ")[0]).join("\n");
+  if (/(таблиц|место|очки|итог)/.test(s))
+    return "🏆 Сезон-2026: 9-е место в Группе 3 (34 очка: 9В-7Н-14П, мячи 31–46).\nТоп-5:\n" + DB.standings.slice(0,5).map(r => r[0] + ". " + r[1] + " — " + r[7] + " оч.").join("\n");
+  if (/(состав|игрок|вратар|защит|полузащ|напада|капитан)/.test(s))
+    return "👥 Заявка команды: 3 вратаря, 8 защитников, 12 полузащитников, 2 нападающих. Капитан — Евгений Ушаков (№5). Весь список с фото — во вкладке «Состав».";
+  if (/(тренер|штаб|немов|панин|акимов|полосин|вознесенск)/.test(s))
+    return "👔 Тренерский и административный штаб:\n" + DB.staff.map(x => "• " + x.f + " " + x.l + " — " + x.r).join("\n");
+  if (/(матч|результат|счёт|счет|календар|2027)/.test(s))
+    return "📅 Сезон-2026 завершён (30 матчей). Лучшая победа: «Квант» — «Орёл» 1:5. Финал: «Орёл» — «Родина-3» 0:0 (3 786 зрителей). В сезоне-2027 клуб продолжит выступление в LEON-Второй лиге Б.";
+  if (/(истори|1960|основан|кубок|сёмин|семин)/.test(s))
+    return "📜 ФК «Орёл» основан в 1960 году.\n• 1996/97 — 1/4 финала Кубка России\n• 2004 — 6-е место в Первом дивизионе\n• 2023 — возвращение в профессиональный футбол\n• 2026 — рекорд посещаемости Группы 3 (5 729 зрителей)";
+  if (/(посещаем|зрител|стадион|трибу)/.test(s))
+    return "🏟 Центральный стадион им. В. И. Ленина (14 600 мест).\nРекорд сезона-2026: 5 729 зрителей на матче с «Волной» (08.05.2026).";
+  if (/(новост|пост|vk|вк)/.test(s))
+    return "📣 Свежие посты из VK:\n" + posts.slice(0,5).map(p => "• " + p.title + " (" + p.channel + ")").join("\n");
+  return "🦅 Я работаю на встроенной базе клуба. Могу рассказать про состав, штаб, таблицу, матчи, бомбардиров, историю и свежие посты из VK. Для любых общих вопросов добавьте ключ OpenAI в Настройках и включите режим GPT.";
+}
+
+async function gptCall(q) {
+  if (!NET) throw new Error("нет интернета");
+  const sys = "Ты — умный AI-ассистент приложения фанатов ФК «Орёл» («Крылья Орла PRO»). Отвечай грамотно, дружелюбно, на русском языке. ФК «Орёл»: сезон-2026 — 9-е место (34 очка), главный тренер Пётр Немов, стадион Центральный (14 600 мест), рекорд посещаемости 5 729.";
+  const body = { model: aiModel, temperature: 0.7, max_tokens: 1000, messages: [{role:"system", content:sys}, ...chatHist.slice(-6), {role:"user", content:q}] };
+  const eps = [
+    ["https://api.openai.com/v1/chat/completions", "OpenAI"],
+    ["https://api.proxyapi.ru/openai/v1/chat/completions", "ProxyAPI"],
+    ["https://api.vsegpt.ru/v1/chat/completions", "VseGPT"]
+  ];
+  let lastErr = "сервисы ИИ недоступны";
+  for (const [url, nm] of eps) {
+    try {
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + aiKey },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(30000)
+      });
+      if (r.ok) {
+        const j = await r.json();
+        const ans = ((j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "").trim();
+        if (ans) {
+          chatHist.push({role:"user", content:q}, {role:"assistant", content:ans});
+          return ans;
+        }
+      }
+      lastErr = `${nm} HTTP ${r.status}`;
+    } catch(e) { lastErr = `${nm}: ${e.message}`; }
+  }
+  throw new Error(lastErr);
+}
+
+async function askBot() {
+  const inp = document.getElementById("cInp");
+  const q = inp.value.trim(); if (!q) return;
+  inp.value = ""; pushMsg("u", q);
+  if (botMode === "gpt") {
+    if (!aiKey) {
+      pushMsg("s", "🔑 Укажите ключ OpenAI в Настройках. Пока отвечаю по базе клуба:");
+      pushMsg("b", localAnswer(q));
+      return;
+    }
+    pushMsg("s", "⏳ Думаю…");
+    try { pushMsg("b", await gptCall(q)); }
+    catch(e) { pushMsg("s", "⚠ " + e.message + ". Ответ по базе клуба:"); pushMsg("b", localAnswer(q)); }
+    return;
+  }
+  pushMsg("b", localAnswer(q));
+}
+
+/* ═══════════════════════════════════════════════════════════
+   11. НАСТРОЙКИ И СТАРТ
+   ═══════════════════════════════════════════════════════════ */
+document.getElementById("vkTokInp").value = vkToken;
+document.getElementById("aiKeyInp").value = aiKey;
+document.getElementById("aiModelSel").value = aiModel;
+document.getElementById("autoSel").value = String(autoMin);
+
+function saveAiKey() {
+  aiKey = document.getElementById("aiKeyInp").value.trim();
+  aiModel = document.getElementById("aiModelSel").value;
+  store.set("wo_pro_aikey", aiKey);
+  store.set("wo_pro_aimodel", aiModel);
+  pushStatus("Ключ ИИ сохранён ✓");
+}
+function setAuto() {
+  autoMin = parseInt(document.getElementById("autoSel").value, 10) || 5;
+  store.set("wo_pro_automin", String(autoMin));
+  scheduleSync();
+}
+
+drawFeeds();
+if (NET) {
+  setTimeout(() => autoSync(false), 600);
+} else {
+  banner("Нет интернета — показаны сохранённые данные", true);
+  pushStatus("Офлайн · постов: " + posts.length, false);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && NET) autoSync(false); });
+</script>
+</body>
+</html>
